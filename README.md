@@ -5,8 +5,6 @@
 Conversational SAT prep across all four sections. Adaptive difficulty.
 Full explanations after every question. Scored performance report at the end.
 
-[tmos13.ai](https://tmos13.ai) · [hello@tmos13.ai](mailto:hello@tmos13.ai)
-
 ---
 
 ### What it covers
@@ -18,34 +16,68 @@ Full explanations after every question. Scored performance report at the end.
 
 ### How it works
 
-The pack interviews you about which sections you want to work on,
-your current score range, and how much time you have. Then it runs.
-
-Questions adapt based on your answers — harder when you're getting
-things right, diagnostic when you're not. Every wrong answer gets
-a full explanation. Every right answer gets a one-line confirmation
-and moves on.
-
-At the end: a scored performance report with your strongest and weakest
-areas, a recommended study focus, and your projected score range.
+The pack asks which sections you want, your current score range, and how
+many questions. Then it runs. Questions adapt based on your answers —
+harder when you're getting things right, diagnostic when you're not.
+Every wrong answer gets a full explanation.
 
 ### The deliverable
 
-`sat_performance_report` — scored by section, with weak areas flagged
-and a recommended focus for your next session.
+`sat_performance_report` — scored by section, weak areas flagged,
+recommended focus for next session, projected score range.
 
 ---
 
-### Run it
+### Pack structure
 
-On [tmos13.ai](https://tmos13.ai) — select SAT Prep from the pack library.
-
-Or via the API:
-```bash
-curl -X POST https://joyful-dream-production-792d.up.railway.app/sessions \
-  -H "Content-Type: application/json" \
-  -d '{"pack_id": "sat_prep"}'
 ```
+sat-prep/
+├── README.md
+├── header.yaml
+└── MANIFEST.md
+```
+
+---
+
+### Run it yourself
+
+This is a reference implementation of a TMOS13 pack. Clone the repo,
+load the protocol into any Claude API session, and run it directly.
+
+**Minimum setup:**
+
+```python
+import anthropic
+
+with open("MANIFEST.md", "r") as f:
+    manifest = f.read()
+
+client = anthropic.Anthropic()
+
+messages = []
+
+print("Session started. Type your message.\n")
+
+while True:
+    user_input = input("You: ")
+    messages.append({"role": "user", "content": user_input})
+
+    response = client.messages.create(
+        model="claude-opus-4-5-20251101",
+        max_tokens=1024,
+        system=manifest,
+        messages=messages
+    )
+
+    reply = response.content[0].text
+    messages.append({"role": "assistant", "content": reply})
+    print(f"\nAssistant: {reply}\n")
+```
+
+Requires: `pip install anthropic` and an `ANTHROPIC_API_KEY` environment variable.
+
+For the full TMOS13 engine — pack state management, vault, deliverables,
+multi-cartridge routing — visit [tmos13.ai](https://tmos13.ai).
 
 ---
 
