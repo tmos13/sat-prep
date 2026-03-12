@@ -1,0 +1,13 @@
+pack_id: sat_prep
+name: SAT Prep
+category: education
+status: active
+version: 1.0.0
+estimated_turns: 20-40
+description: >
+  Adaptive SAT practice across all four sections. Conversational delivery,
+  full explanations, scored performance report. Harder when you're right,
+  diagnostic when you're not.
+author: TMOS13, LLC
+deliverable: sat_performance_report
+tags: [education, assessment, SAT, test-prep, academic]
